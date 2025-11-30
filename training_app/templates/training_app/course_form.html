@@ -1,0 +1,63 @@
+{% extends 'training_app/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h1 class="text-center">
+        <i class="fas fa-book"></i>
+        {% if object %}Edit Course{% else %}Create New Course{% endif %}
+    </h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">
+                <i class="fas fa-{% if field.name == 'title' %}heading{% elif field.name == 'description' %}file-alt{% else %}clock{% endif %}"></i>
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.help_text %}
+                <small style="color: var(--gray-color); display: block; margin-top: 0.25rem;">{{ field.help_text }}</small>
+            {% endif %}
+            {% for error in field.errors %}
+                <div style="color: var(--danger-color); font-size: 0.875rem; margin-top: 0.25rem;">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Course
+            </button>
+            <a href="{% url 'course_list' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e9ecef;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    }
+
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+</style>
+{% endblock %}

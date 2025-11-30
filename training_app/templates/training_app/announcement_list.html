@@ -1,0 +1,16 @@
+{% extends 'training_app/base.html' %}
+
+{% block content %}
+<h1>Announcements</h1>
+<a href="{% url 'announcement_create' %}" class="btn">Add New Announcement</a>
+
+{% for announcement in announcements %}
+    <div class="list-item">
+        <h3><a href="{% url 'announcement_detail' announcement.pk %}">{{ announcement.title }}</a></h3>
+        <p>{{ announcement.message|truncatewords:20 }}</p>
+        <p><strong>Posted:</strong> {{ announcement.date_posted|date:"M d, Y" }}</p>
+    </div>
+{% empty %}
+    <p>No announcements available.</p>
+{% endfor %}
+{% endblock %}

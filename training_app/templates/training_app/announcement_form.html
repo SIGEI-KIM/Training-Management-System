@@ -1,0 +1,12 @@
+{% extends 'training_app/base.html' %}
+
+{% block content %}
+<h1>{% if object %}Edit Announcement{% else %}Create New Announcement{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+    <a href="{% url 'announcement_list' %}" class="btn">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Management System</title>
+    
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'training_app/css/style.css' %}">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="{% url 'home' %}" class="logo">
+                <i class="fas fa-graduation-cap"></i> Training Manager
+            </a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{% url 'course_list' %}"><i class="fas fa-book"></i> Courses</a></li>
+                <li><a href="{% url 'trainer_list' %}"><i class="fas fa-chalkboard-teacher"></i> Trainers</a></li>
+                <li><a href="{% url 'announcement_list' %}"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section for Home Page -->
+    {% if request.path == '/' %}
+    <section class="hero">
+        <div class="container">
+            <h1>Training Management System</h1>
+            <p>Efficiently manage your courses, trainers, and announcements in one modern platform</p>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark-color); color: white; text-align: center; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container">
+            <p>&copy; 2024 Training Management System. All rights reserved.</p>
+            <p style="opacity: 0.8; margin-top: 0.5rem;">
+                Built with <i class="fas fa-heart" style="color: var(--danger-color);"></i> using Django
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static 'training_app/js/script.js' %}"></script>
+</body>
+</html>

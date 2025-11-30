@@ -1,0 +1,10 @@
+{% extends 'training_app/base.html' %}
+
+{% block content %}
+<h1>{{ announcement.title }}</h1>
+<div class="list-item">
+    <p><strong>Message:</strong> {{ announcement.message }}</p>
+    <p><strong>Posted:</strong> {{ announcement.date_posted|date:"M d, Y H:i" }}</p>
+</div>
+<a href="{% url 'announcement_list' %}" class="btn">Back to Announcements</a>
+{% endblock %}

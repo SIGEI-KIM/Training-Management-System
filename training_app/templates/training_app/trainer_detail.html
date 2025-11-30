@@ -1,0 +1,10 @@
+{% extends 'training_app/base.html' %}
+
+{% block content %}
+<h1>{{ trainer.name }}</h1>
+<div class="list-item">
+    <p><strong>Bio:</strong> {{ trainer.bio }}</p>
+    <p><strong>Experience:</strong> {{ trainer.experience_years }} years</p>
+</div>
+<a href="{% url 'trainer_list' %}" class="btn">Back to Trainers</a>
+{% endblock %}

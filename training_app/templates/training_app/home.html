@@ -1,0 +1,73 @@
+{% extends 'training_app/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mb-3">
+        <h2>Welcome to Your Training Hub</h2>
+        <p class="text-muted">Streamline your training management with our comprehensive platform</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="card text-center">
+            <i class="fas fa-book fa-3x" style="color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h3>Course Management</h3>
+            <p style="margin-bottom: 1.5rem;">Create and manage training courses with detailed descriptions and duration tracking.</p>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{% url 'course_list' %}" class="btn">
+                    <i class="fas fa-list"></i> View Courses
+                </a>
+                <a href="{% url 'course_create' %}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add New Course
+                </a>
+            </div>
+        </div>
+
+        <div class="card text-center">
+            <i class="fas fa-chalkboard-teacher fa-3x" style="color: var(--accent-color); margin-bottom: 1rem;"></i>
+            <h3>Trainer Profiles</h3>
+            <p style="margin-bottom: 1.5rem;">Manage trainer information, bios, and experience levels in one centralized location.</p>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{% url 'trainer_list' %}" class="btn">
+                    <i class="fas fa-list"></i> View Trainers
+                </a>
+                <a href="{% url 'trainer_create' %}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add New Trainer
+                </a>
+            </div>
+        </div>
+
+        <div class="card text-center">
+            <i class="fas fa-bullhorn fa-3x" style="color: var(--success-color); margin-bottom: 1rem;"></i>
+            <h3>Announcements</h3>
+            <p style="margin-bottom: 1.5rem;">Keep everyone informed with timely announcements and important updates.</p>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="{% url 'announcement_list' %}" class="btn">
+                    <i class="fas fa-list"></i> View Announcements
+                </a>
+                <a href="{% url 'announcement_create' %}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Add New Announcement
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="card mt-3">
+        <h3 class="text-center">Quick Stats</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: center;">
+            <div>
+                <h4 style="color: var(--primary-color); font-size: 2rem;">{{ courses_count|default:"0" }}</h4>
+                <p>Total Courses</p>
+            </div>
+            <div>
+                <h4 style="color: var(--accent-color); font-size: 2rem;">{{ trainers_count|default:"0" }}</h4>
+                <p>Active Trainers</p>
+            </div>
+            <div>
+                <h4 style="color: var(--success-color); font-size: 2rem;">{{ announcements_count|default:"0" }}</h4>
+                <p>Recent Announcements</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
